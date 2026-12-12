@@ -20,6 +20,18 @@ scripts/validate_submission.sh  # run before submitting
 4. Run the validator until it reports **READY**.
 5. Push, and submit your repository URL.
 
+## Running the service
+
+Use Python **3.11.x** for local development (the Docker image uses the same version). With pip, install dependencies using `python -m pip install -r requirements.txt`. Or create the Conda environment with `conda env create -f environment.yml` and activate it with `conda activate shl-assessment-recommender`.
+
+The local `.env` file is loaded automatically. It is ignored by Git and excluded from the Docker build. For deployments, inject `OPENAI_API_KEY`, `OPENAI_BASE_URL`, and `PORT` through the environment. Start the API with:
+
+```bash
+uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}
+```
+
+The service also starts without model credentials and uses its local catalog-based fallback. Do not commit a `.env` file or credentials.
+
 `sample_cases/` shows example conversations; use them to test your agent's behaviour.
 
 ## Models you can use
@@ -38,6 +50,12 @@ Use only these models. Calls to any other model may fail.
 
 ```bash
 ./scripts/validate_submission.sh
+```
+
+From Windows PowerShell with Git for Windows installed, invoke Bash explicitly:
+
+```powershell
+& "C:\Program Files\Git\bin\bash.exe" ./scripts/validate_submission.sh
 ```
 
 Requires `docker`, `curl` and `jq` (plus `sqlite3` or `python3` if you commit a Chroma index). It makes no LLM calls, so it costs nothing. It checks the contract only, not the quality of your agent.
