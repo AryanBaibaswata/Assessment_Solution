@@ -16,4 +16,4 @@ The submission validator passed with 23 checks and no failures; it reported only
 
 ## Tools
 
-ChatGPT/Codex assisted with reading the assignment, planning the implementation, and drafting code. The candidate should review and be prepared to explain the retrieval scoring, prompt boundaries, stateless history handling, and evaluation limits.
+ChatGPT/Codex assisted with planning the implementation, and drafting code. 
